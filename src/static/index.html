@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kubernetes Demo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main>
+        <h1>Kubernetes Demo</h1>
+        <p>GitOps Deployment Dashboard</p>
+
+        <div class="card">
+            <p>Environment: <span id="environment">—</span></p>
+            <p>Version: <span id="version">—</span></p>
+            <p>Pod: <span id="pod">—</span></p>
+            <p>Node: <span id="node">—</span></p>
+        </div>
+
+        <button id="refresh">Отправить запрос</button>
+        <p id="status"></p>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
