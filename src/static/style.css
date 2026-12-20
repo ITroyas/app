@@ -43,7 +43,7 @@ span {
 }
 
 button {
-    background: #2563eb;
+    background: #08851b;
     color: white;
     border: none;
     border-radius: 10px;
@@ -54,5 +54,5 @@ button {
 }
 
 button:hover {
-    background: #1d4ed8;
+    background: #3bd25c;
 }
