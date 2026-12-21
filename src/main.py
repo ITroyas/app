@@ -57,6 +57,7 @@ async def info():
             "environment": ENVIRONMENT,
             "pod": POD_NAME,
             "node": NODE_NAME,
+            "uptime": START_TIME,
         })
     )
 
