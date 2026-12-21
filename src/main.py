@@ -1,4 +1,5 @@
 import os
+import time
 from fastapi import FastAPI
 from fastapi import Response
 from prometheus_client import Counter, generate_latest, CONTENT_TYPE_LATEST
@@ -25,7 +26,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
-
+START_TIME = time.monotonic()
 APP_VERSION = os.getenv("APP_VERSION", "local")
 ENVIRONMENT = os.getenv("ENVIRONMENT", "local")
 POD_NAME = os.getenv("POD_NAME", "local")
@@ -62,6 +63,7 @@ async def info():
         "environment": ENVIRONMENT,
         "pod": POD_NAME,
         "node": NODE_NAME,
+        "uptime": int(time.monotonic() - START_TIME),
     }
 
 @app.get("/metrics")

@@ -38,6 +38,9 @@ def test_info():
     assert "pod" in data
     assert "node" in data
 
+    assert isinstance(data["uptime"], int)
+    assert data["uptime"] >= 0
+
 def test_metrics():
     response = asyncio.run(get_response("/metrics"))
 
